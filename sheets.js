@@ -2,15 +2,6 @@
 // BILINGUAL GOOGLE SHEETS LIVE CSV LOADER WITH FALLBACK
 // =========================================================
 
-const STYLE_LABELS = {
-  racing: { en: "TURBO RACING", bm: "PERLUMBAAN TURBO" },
-  td: { en: "TOWER DEFENSE", bm: "PERTAHANAN MENARA" },
-  tycoon: { en: "TYCOON ADVENTURE", bm: "PENGEMBARAAN TAIKUN" },
-  rpg: { en: "RPG BOSS BATTLE", bm: "PERTARUNGAN BOS RPG" },
-  eco: { en: "ECO-STRATEGY", bm: "STRATEGI EKO" },
-  space: { en: "SPACE ARCADE", bm: "ARKED ANGKASA" }
-};
-
 function parseCSVRow(row) {
   const result = [];
   let current = "";
@@ -56,14 +47,8 @@ async function loadQuestionsFromGoogleSheets(csvUrl, lang = "en") {
 
     lines.forEach((line) => {
       if (!line.trim()) return;
-      const [topicId, question, optA, optB, optC, optD, rawAnswer, explanation, rawGameStyle] = parseCSVRow(line);
+      const [topicId, question, optA, optB, optC, optD, rawAnswer, explanation] = parseCSVRow(line);
       if (!topicId || !question || !optA || !optB) return;
-
-      const styleKey = (rawGameStyle || "").trim().toLowerCase();
-      if (TOPICS[topicId] && STYLE_LABELS[styleKey]) {
-        TOPICS[topicId].genreType = styleKey;
-        TOPICS[topicId].genreLabel = STYLE_LABELS[styleKey];
-      }
 
       const options = [optA, optB, optC, optD].filter(Boolean);
 

@@ -1,8 +1,9 @@
 // =========================================================
-// MAIN APP CONTROLLER (STATE, NAVIGATION & PER-TOPIC BACKGROUNDS)
+// MAIN APP CONTROLLER (BILINGUAL EN/BM, NAVIGATION & BACKGROUNDS)
 // =========================================================
 
 const AppState = {
+  lang: "en",
   playerName: "",
   gender: null,
   xp: 0,
@@ -23,19 +24,80 @@ function showScreen(screenKey) {
   screens[screenKey].classList.add("active");
 }
 
+function getActiveQuestions(topic) {
+  const list = topic.questions[AppState.lang];
+  return (list && list.length > 0) ? list : topic.questions.en;
+}
+
 function updateHUD() {
+  const t = UI_TEXT[AppState.lang];
   document.getElementById("hud-player-name").textContent = AppState.playerName;
   document.getElementById("hud-avatar-badge").textContent = AppState.gender === "girl" ? "👧" : "👦";
   document.getElementById("hud-xp").textContent = AppState.xp;
   document.getElementById("hud-coins").textContent = AppState.coins;
+  document.getElementById("ui-coins-label").textContent = t.coinsLabel;
+  document.getElementById("btn-switch-hero").textContent = t.switchHero;
 
   const level = Math.floor(AppState.xp / 100) + 1;
-  document.getElementById("hud-player-level").textContent = `Level ${level} • Year 4 Explorer`;
+  document.getElementById("hud-player-level").textContent = `Level ${level} • ${t.levelLabel}`;
 }
 
-// Render Topic Boxes on the World Map (with optional per-topic cardBg)
+function applyLanguageUI() {
+  const t = UI_TEXT[AppState.lang];
+
+  // Sync top button & start screen toggle pills
+  document.getElementById("btn-lang").textContent = AppState.lang === "en" ? "🌐 BM / EN" : "🌐 EN / BM";
+  document.getElementById("choice-en").classList.toggle("active", AppState.lang === "en");
+  document.getElementById("choice-bm").classList.toggle("active", AppState.lang === "bm");
+
+  // Screen 1
+  document.getElementById("ui-subtitle-tag").textContent = t.subtitleTag;
+  document.getElementById("ui-game-desc").textContent = t.gameDesc;
+  document.getElementById("ui-step1-label").textContent = t.step1Label;
+  document.getElementById("player-name-input").placeholder = t.namePlaceholder;
+  document.getElementById("btn-random-name").textContent = t.randomBtn;
+  document.getElementById("btn-to-gender").textContent = t.continueBtn;
+
+  // Screen 2
+  document.getElementById("ui-step2-tag").textContent = t.step2Tag;
+  document.getElementById("ui-welcome-prefix").textContent = t.welcomePrefix;
+  document.getElementById("ui-choose-sub").textContent = t.chooseSub;
+  document.getElementById("ui-ribbon-boy").textContent = t.selectedRibbon;
+  document.getElementById("ui-ribbon-girl").textContent = t.selectedRibbon;
+  document.getElementById("ui-boy-label").textContent = t.boyLabel;
+  document.getElementById("ui-boy-role").textContent = t.boyRole;
+  document.getElementById("ui-girl-label").textContent = t.girlLabel;
+  document.getElementById("ui-girl-role").textContent = t.girlRole;
+  document.getElementById("btn-back-name").textContent = t.backName;
+
+  const startWorldBtn = document.getElementById("btn-start-world");
+  if (!AppState.gender) {
+    startWorldBtn.textContent = t.selectCharDisabled;
+  } else {
+    startWorldBtn.textContent = AppState.gender === "girl" ? t.playAsGirl : t.playAsBoy;
+  }
+
+  // Screen 3 & Arena
+  document.getElementById("ui-world-header").textContent = t.worldHeader;
+  document.getElementById("btn-exit-arena").textContent = t.backWorld;
+  document.getElementById("ui-q-label").textContent = t.qLabel;
+  document.getElementById("btn-next-question").textContent = t.nextBtn;
+
+  if (AppState.playerName) updateHUD();
+  renderTopicsGrid();
+
+  // If currently inside an active mini-game arena, refresh active question & stage labels
+  if (AppState.activeTopicId && !document.getElementById("game-arena-view").classList.contains("hidden")) {
+    const topic = TOPICS[AppState.activeTopicId];
+    document.getElementById("arena-genre-tag").textContent = topic.genreLabel[AppState.lang];
+    document.getElementById("arena-topic-title").textContent = topic.title[AppState.lang];
+    renderCurrentQuestion();
+  }
+}
+
 function renderTopicsGrid() {
   const grid = document.getElementById("topics-grid");
+  const t = UI_TEXT[AppState.lang];
   grid.innerHTML = "";
 
   Object.values(TOPICS).forEach((topic) => {
@@ -45,19 +107,21 @@ function renderTopicsGrid() {
       card.style.background = topic.cardBg;
     }
 
+    const questionsList = getActiveQuestions(topic);
     const subjectClass = topic.subject.toLowerCase() === "math" ? "subject-math" : "subject-science";
+    const subjectLabel = t.subjects[topic.subject] || topic.subject;
 
     card.innerHTML = `
       <div>
         <div class="topic-top">
           <span class="topic-icon">${topic.icon}</span>
-          <span class="subject-tag ${subjectClass}">${topic.subject} • ${topic.questions.length} Qs</span>
+          <span class="subject-tag ${subjectClass}">${subjectLabel} • ${questionsList.length} ${t.qsUnit}</span>
         </div>
-        <h3>${topic.title}</h3>
-        <p class="topic-subtitle">${topic.subtitle}</p>
+        <h3>${topic.title[AppState.lang]}</h3>
+        <p class="topic-subtitle">${topic.subtitle[AppState.lang]}</p>
       </div>
       <div>
-        <span class="genre-pill">🎮 ${topic.genreLabel}</span>
+        <span class="genre-pill">🎮 ${topic.genreLabel[AppState.lang]}</span>
       </div>
     `;
 
@@ -70,13 +134,14 @@ function renderTopicsGrid() {
   });
 }
 
-// Start Selected Topic Mini-Game & apply its custom full-page background
 function startTopicArena(topicId) {
   AppState.activeTopicId = topicId;
   AppState.currentIndex = 0;
   AppState.score = 0;
 
   const topic = TOPICS[topicId];
+  const questionsList = getActiveQuestions(topic);
+
   if (topic.background) {
     document.body.style.background = topic.background;
   }
@@ -84,34 +149,38 @@ function startTopicArena(topicId) {
   document.getElementById("world-map-view").classList.add("hidden");
   document.getElementById("game-arena-view").classList.remove("hidden");
 
-  document.getElementById("arena-genre-tag").textContent = topic.genreLabel;
-  document.getElementById("arena-topic-title").textContent = topic.title;
-  document.getElementById("q-total").textContent = topic.questions.length;
+  document.getElementById("arena-genre-tag").textContent = topic.genreLabel[AppState.lang];
+  document.getElementById("arena-topic-title").textContent = topic.title[AppState.lang];
+  document.getElementById("q-total").textContent = questionsList.length;
 
   renderCurrentQuestion();
 }
 
 function exitArenaToWorldMap() {
-  document.body.style.background = ""; // Reset back to default World Map background
+  document.body.style.background = "";
+  AppState.activeTopicId = null;
   document.getElementById("game-arena-view").classList.add("hidden");
   document.getElementById("world-map-view").classList.remove("hidden");
 }
 
 function renderCurrentQuestion() {
   const topic = TOPICS[AppState.activeTopicId];
-  const qObj = topic.questions[AppState.currentIndex];
+  const questionsList = getActiveQuestions(topic);
+  const qObj = questionsList[AppState.currentIndex];
 
   document.getElementById("q-current").textContent = AppState.currentIndex + 1;
+  document.getElementById("q-total").textContent = questionsList.length;
   document.getElementById("question-text").textContent = qObj.q;
 
   const feedbackBox = document.getElementById("feedback-box");
   feedbackBox.classList.add("hidden");
 
   GenreEngine.renderStage(topic.genreType, {
+    lang: AppState.lang,
     playerName: AppState.playerName,
     gender: AppState.gender,
     score: AppState.score,
-    total: topic.questions.length
+    total: questionsList.length
   });
 
   const optionsGrid = document.getElementById("options-grid");
@@ -130,6 +199,7 @@ function handleAnswer(clickedBtn, chosenText, qObj) {
   const allBtns = document.querySelectorAll(".option-btn");
   allBtns.forEach((b) => (b.disabled = true));
 
+  const t = UI_TEXT[AppState.lang];
   const isCorrect = chosenText.trim().toLowerCase() === qObj.answer.trim().toLowerCase();
   const feedbackBox = document.getElementById("feedback-box");
   const feedbackMsg = document.getElementById("feedback-msg");
@@ -141,7 +211,7 @@ function handleAnswer(clickedBtn, chosenText, qObj) {
     AppState.xp += 25;
     AppState.coins += 10;
     updateHUD();
-    feedbackMsg.innerHTML = `✅ <strong>Awesome!</strong> ${qObj.explanation}`;
+    feedbackMsg.innerHTML = `${t.awesomePrefix} ${qObj.explanation}`;
   } else {
     SoundFX.wrong();
     clickedBtn.classList.add("wrong");
@@ -150,15 +220,17 @@ function handleAnswer(clickedBtn, chosenText, qObj) {
         b.classList.add("correct");
       }
     });
-    feedbackMsg.innerHTML = `❌ <strong>Not quite!</strong> Correct answer: <strong>${qObj.answer}</strong>. ${qObj.explanation}`;
+    feedbackMsg.innerHTML = `${t.wrongPrefix} <strong>${qObj.answer}</strong>. ${qObj.explanation}`;
   }
 
   const topic = TOPICS[AppState.activeTopicId];
+  const questionsList = getActiveQuestions(topic);
   GenreEngine.renderStage(topic.genreType, {
+    lang: AppState.lang,
     playerName: AppState.playerName,
     gender: AppState.gender,
     score: AppState.score,
-    total: topic.questions.length
+    total: questionsList.length
   });
 
   feedbackBox.classList.remove("hidden");
@@ -166,6 +238,50 @@ function handleAnswer(clickedBtn, chosenText, qObj) {
 
 // ==================== EVENT LISTENERS ====================
 document.addEventListener("DOMContentLoaded", async () => {
+  const banner = document.getElementById("sheet-status-banner");
+  const urlInputEn = document.getElementById("sheet-url-input-en");
+  const urlInputBm = document.getElementById("sheet-url-input-bm");
+
+  const savedEn = localStorage.getItem("tahun4_sheet_url_en") || DEFAULT_GOOGLE_SHEET_CSV_URL_EN;
+  const savedBm = localStorage.getItem("tahun4_sheet_url_bm") || DEFAULT_GOOGLE_SHEET_CSV_URL_BM;
+  urlInputEn.value = savedEn;
+  urlInputBm.value = savedBm;
+
+  async function syncActiveLanguageSheet() {
+    const activeUrl = AppState.lang === "bm"
+      ? (localStorage.getItem("tahun4_sheet_url_bm") || DEFAULT_GOOGLE_SHEET_CSV_URL_BM)
+      : (localStorage.getItem("tahun4_sheet_url_en") || DEFAULT_GOOGLE_SHEET_CSV_URL_EN);
+
+    const res = await loadQuestionsFromGoogleSheets(activeUrl, AppState.lang);
+    banner.textContent = res.message;
+    return res;
+  }
+
+  async function setLanguage(newLang) {
+    AppState.lang = newLang;
+    applyLanguageUI();
+    await syncActiveLanguageSheet();
+    renderTopicsGrid();
+  }
+
+  // Language switchers (Top bar & Screen 1 chooser pills)
+  document.getElementById("btn-lang").addEventListener("click", async () => {
+    SoundFX.click();
+    await setLanguage(AppState.lang === "en" ? "bm" : "en");
+  });
+
+  document.querySelectorAll(".lang-choice-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      SoundFX.click();
+      await setLanguage(btn.dataset.lang);
+    });
+  });
+
+  // Initial load
+  applyLanguageUI();
+  await syncActiveLanguageSheet();
+
+  // Name entry
   const nameInput = document.getElementById("player-name-input");
   document.getElementById("btn-random-name").addEventListener("click", () => {
     SoundFX.click();
@@ -176,11 +292,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("btn-to-gender").addEventListener("click", () => {
     SoundFX.click();
     const entered = nameInput.value.trim();
-    AppState.playerName = entered || "Junior Explorer";
+    AppState.playerName = entered || (AppState.lang === "bm" ? "Penjelajah Muda" : "Junior Explorer");
     document.getElementById("display-name-greeting").textContent = AppState.playerName;
     showScreen("gender");
   });
 
+  // Gender character select
   const charCards = document.querySelectorAll(".character-card");
   const startWorldBtn = document.getElementById("btn-start-world");
 
@@ -191,7 +308,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       card.classList.add("selected");
       AppState.gender = card.dataset.gender;
       startWorldBtn.disabled = false;
-      startWorldBtn.textContent = `PLAY AS ${AppState.gender.toUpperCase()} EXPLORER ➜`;
+      const t = UI_TEXT[AppState.lang];
+      startWorldBtn.textContent = AppState.gender === "girl" ? t.playAsGirl : t.playAsBoy;
     });
   });
 
@@ -207,6 +325,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     showScreen("world");
   });
 
+  // World map & arena navigation
   document.getElementById("btn-switch-hero").addEventListener("click", () => {
     SoundFX.click();
     exitArenaToWorldMap();
@@ -221,34 +340,27 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("btn-next-question").addEventListener("click", () => {
     SoundFX.click();
     const topic = TOPICS[AppState.activeTopicId];
-    if (AppState.currentIndex + 1 < topic.questions.length) {
+    const questionsList = getActiveQuestions(topic);
+    if (AppState.currentIndex + 1 < questionsList.length) {
       AppState.currentIndex++;
       renderCurrentQuestion();
     } else {
-      alert(`🎉 Quest Complete, ${AppState.playerName}! You scored ${AppState.score}/${topic.questions.length}!`);
+      const t = UI_TEXT[AppState.lang];
+      alert(t.questComplete(AppState.playerName, AppState.score, questionsList.length));
       exitArenaToWorldMap();
     }
   });
 
+  // Sound toggle
   const soundBtn = document.getElementById("btn-sound");
   soundBtn.addEventListener("click", () => {
     SoundFX.enabled = !SoundFX.enabled;
     soundBtn.textContent = SoundFX.enabled ? "🔊 Sound ON" : "🔇 Sound OFF";
   });
 
-  // Google Sheets Modal & Auto-Sync
+  // Google Sheets Modal
   const modal = document.getElementById("sheet-modal");
-  const urlInput = document.getElementById("sheet-url-input");
   const syncLog = document.getElementById("sheet-sync-log");
-  const banner = document.getElementById("sheet-status-banner");
-
-  const savedUrl = localStorage.getItem("tahun4_sheet_url") || DEFAULT_GOOGLE_SHEET_CSV_URL;
-  urlInput.value = savedUrl;
-
-  if (savedUrl) {
-    const res = await loadQuestionsFromGoogleSheets(savedUrl);
-    banner.textContent = res.message;
-  }
 
   document.getElementById("btn-open-sheet-modal").addEventListener("click", () => {
     SoundFX.click();
@@ -262,12 +374,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("btn-sync-sheet").addEventListener("click", async () => {
     SoundFX.click();
-    const newUrl = urlInput.value.trim();
-    localStorage.setItem("tahun4_sheet_url", newUrl);
-    syncLog.textContent = "Syncing with Google Sheets...";
-    const res = await loadQuestionsFromGoogleSheets(newUrl);
+    localStorage.setItem("tahun4_sheet_url_en", urlInputEn.value.trim());
+    localStorage.setItem("tahun4_sheet_url_bm", urlInputBm.value.trim());
+    syncLog.textContent = AppState.lang === "bm" ? "Menyegerakkan dengan Google Sheets..." : "Syncing with Google Sheets...";
+    const res = await syncActiveLanguageSheet();
     syncLog.textContent = res.message;
-    banner.textContent = res.message;
     renderTopicsGrid();
   });
 });

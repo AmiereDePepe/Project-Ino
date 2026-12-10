@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tahun 4 Quest — Math & Science Multi-Genre Arcade</title>
+  <title>Tahun 4 Quest — Math & Science Multi-Genre Arcade (EN / BM)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Flat root path so uploading straight to GitHub works without subfolders -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,23 +17,33 @@
       <span>TAHUN 4 QUEST</span>
     </div>
     <div class="top-actions">
+      <button id="btn-lang" class="pill-btn lang-pill" title="Switch Language / Tukar Bahasa">🌐 BM / EN</button>
       <button id="btn-sound" class="pill-btn" title="Toggle Sound">🔊 Sound ON</button>
       <button id="btn-open-sheet-modal" class="pill-btn accent-pill" title="Connect Google Sheets">📊 Sheet / Questions</button>
     </div>
   </header>
 
-  <!-- ==================== SCREEN 1: PLAYER NAME ENTRY ==================== -->
+  <!-- ==================== SCREEN 1: PLAYER NAME ENTRY & LANGUAGE ==================== -->
   <section id="screen-name" class="screen active">
     <div class="hero-card">
       <div class="floating-icons">
         <span>🚀</span><span>🧮</span><span>🔬</span><span>🏆</span>
       </div>
-      <p class="subtitle-tag">KSSR / DLP YEAR 4 ADVENTURE</p>
+      <p id="ui-subtitle-tag" class="subtitle-tag">KSSR / DLP YEAR 4 ADVENTURE</p>
       <h1 class="game-title">TAHUN 4 QUEST</h1>
-      <p class="game-desc">Master Year 4 Math &amp; Science across 6 exciting video-game worlds!</p>
+      <p id="ui-game-desc" class="game-desc">Master Year 4 Math &amp; Science across 6 exciting video-game worlds!</p>
+
+      <!-- Language Selector Pill Bar right on Start Screen -->
+      <div class="lang-chooser-bar">
+        <span id="ui-lang-prompt" class="lang-prompt">Choose Language / Pilih Bahasa:</span>
+        <div class="lang-toggle-group">
+          <button type="button" id="choice-en" class="lang-choice-btn active" data-lang="en">🇬🇧 English (DLP)</button>
+          <button type="button" id="choice-bm" class="lang-choice-btn" data-lang="bm">🇲🇾 Bahasa Melayu</button>
+        </div>
+      </div>
 
       <div class="name-entry-box">
-        <label for="player-name-input" class="input-label">STEP 1: ENTER YOUR EXPLORER NAME</label>
+        <label for="player-name-input" id="ui-step1-label" class="input-label">STEP 1: ENTER YOUR EXPLORER NAME</label>
         <div class="name-button-group">
           <input
             type="text"
@@ -59,14 +68,14 @@
   <!-- ==================== SCREEN 2: FULL-BODY GENDER SELECT ==================== -->
   <section id="screen-gender" class="screen">
     <div class="gender-container">
-      <p class="subtitle-tag">STEP 2: CHOOSE YOUR HERO</p>
-      <h2 class="section-heading">Welcome, <span id="display-name-greeting">Explorer</span>!</h2>
-      <p class="section-sub">Click on the full-body Boy or Girl character to select your avatar</p>
+      <p id="ui-step2-tag" class="subtitle-tag">STEP 2: CHOOSE YOUR HERO</p>
+      <h2 class="section-heading"><span id="ui-welcome-prefix">Welcome</span>, <span id="display-name-greeting">Explorer</span>!</h2>
+      <p id="ui-choose-sub" class="section-sub">Click on the full-body Boy or Girl character to select your avatar</p>
 
       <div class="character-stage">
         <!-- FULL-BODY BOY CHARACTER -->
         <div id="char-boy" class="character-card" data-gender="boy" role="button" tabindex="0" aria-label="Select Boy Character">
-          <div class="selected-ribbon">SELECTED ★</div>
+          <div id="ui-ribbon-boy" class="selected-ribbon">SELECTED ★</div>
           <div class="full-body-svg-wrap">
             <svg viewBox="0 0 180 320" class="full-body-svg" aria-hidden="true">
               <ellipse cx="90" cy="304" rx="48" ry="10" fill="rgba(0,0,0,0.22)" />
@@ -93,13 +102,13 @@
               <path d="M79 77 q11 10 22 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="char-label">BOY EXPLORER</h3>
-          <span class="char-role">Turbo &amp; Tech Hero</span>
+          <h3 id="ui-boy-label" class="char-label">BOY EXPLORER</h3>
+          <span id="ui-boy-role" class="char-role">Turbo &amp; Tech Hero</span>
         </div>
 
         <!-- FULL-BODY GIRL CHARACTER -->
         <div id="char-girl" class="character-card" data-gender="girl" role="button" tabindex="0" aria-label="Select Girl Character">
-          <div class="selected-ribbon">SELECTED ★</div>
+          <div id="ui-ribbon-girl" class="selected-ribbon">SELECTED ★</div>
           <div class="full-body-svg-wrap">
             <svg viewBox="0 0 180 320" class="full-body-svg" aria-hidden="true">
               <ellipse cx="90" cy="304" rx="48" ry="10" fill="rgba(0,0,0,0.22)" />
@@ -129,8 +138,8 @@
               <path d="M79 77 q11 10 22 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="char-label">GIRL EXPLORER</h3>
-          <span class="char-role">Bio &amp; Star Strategist</span>
+          <h3 id="ui-girl-label" class="char-label">GIRL EXPLORER</h3>
+          <span id="ui-girl-role" class="char-role">Bio &amp; Star Strategist</span>
         </div>
       </div>
 
@@ -155,7 +164,7 @@
 
       <div class="hud-stats">
         <div class="stat-pill">⚡ <span id="hud-xp">0</span> XP</div>
-        <div class="stat-pill">🪙 <span id="hud-coins">0</span> Coins</div>
+        <div class="stat-pill">🪙 <span id="hud-coins">0</span> <span id="ui-coins-label">Coins</span></div>
         <button id="btn-switch-hero" class="mini-btn">Change Hero</button>
       </div>
     </div>
@@ -163,7 +172,7 @@
     <!-- WORLD MAP VIEW -->
     <div id="world-map-view" class="world-map-container">
       <div class="world-header">
-        <h2>CHOOSE YOUR QUEST WORLD</h2>
+        <h2 id="ui-world-header">CHOOSE YOUR QUEST WORLD</h2>
         <p id="sheet-status-banner" class="sheet-banner">Loaded built-in Year 4 KSSR questions (Connect Google Sheets anytime)</p>
       </div>
 
@@ -180,7 +189,7 @@
           <h3 id="arena-topic-title">Topic Title</h3>
         </div>
         <div class="arena-progress">
-          Question <span id="q-current">1</span> / <span id="q-total">5</span>
+          <span id="ui-q-label">Question</span> <span id="q-current">1</span> / <span id="q-total">5</span>
         </div>
       </div>
 
@@ -202,15 +211,23 @@
   <!-- ==================== GOOGLE SHEETS SYNC MODAL ==================== -->
   <div id="sheet-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3>📊 Connect Google Sheets Questions</h3>
-      <p class="modal-sub">
+      <h3 id="ui-modal-title">📊 Connect Google Sheets Questions</h3>
+      <p id="ui-modal-sub" class="modal-sub">
         Publish your Google Sheet as <strong>CSV</strong> (<em>File → Share → Publish to web → CSV</em>) and paste the link below:
       </p>
+      <label class="modal-field-label" for="sheet-url-input-en">🇬🇧 English (DLP) Sheet CSV URL:</label>
       <input
         type="url"
-        id="sheet-url-input"
+        id="sheet-url-input-en"
         class="modal-input"
         placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+      />
+      <label class="modal-field-label" for="sheet-url-input-bm">🇲🇾 Bahasa Melayu Sheet CSV URL (Optional):</label>
+      <input
+        type="url"
+        id="sheet-url-input-bm"
+        class="modal-input"
+        placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?gid=...&single=true&output=csv"
       />
       <div id="sheet-sync-log" class="sync-log">Ready to sync.</div>
       <div class="modal-actions">
@@ -220,7 +237,6 @@
     </div>
   </div>
 
-  <!-- Flat root paths so uploading all 7 files together works immediately -->
   <script src="config.js"></script>
   <script src="audio.js"></script>
   <script src="sheets.js"></script>
