@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahun 4 Quest — Math & Science Multi-Genre Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="badge-star">★</span>
+      <span>TAHUN 4 QUEST</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" class="pill-btn" title="Toggle Sound">🔊 Sound ON</button>
+      <button id="btn-open-sheet-modal" class="pill-btn accent-pill" title="Connect Google Sheets">📊 Sheet / Questions</button>
+    </div>
+  </header>
+
+  <!-- ==================== SCREEN 1: PLAYER NAME ENTRY ==================== -->
+  <section id="screen-name" class="screen active">
+    <div class="hero-card">
+      <div class="floating-icons">
+        <span>🚀</span><span>🧮</span><span>🔬</span><span>🏆</span>
+      </div>
+      <p class="subtitle-tag">KSSR / DLP YEAR 4 ADVENTURE</p>
+      <h1 class="game-title">TAHUN 4 QUEST</h1>
+      <p class="game-desc">Master Year 4 Math &amp; Science across 6 exciting video-game worlds!</p>
+
+      <div class="name-entry-box">
+        <label for="player-name-input" class="input-label">STEP 1: ENTER YOUR EXPLORER NAME</label>
+        <div class="name-button-group">
+          <input
+            type="text"
+            id="player-name-input"
+            class="hero-name-btn-input"
+            placeholder="Tap here & type your name..."
+            maxlength="18"
+            autocomplete="off"
+          />
+          <button id="btn-random-name" type="button" class="dice-btn" title="Generate Malaysian Hero Name">
+            🎲 Random
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-to-gender" class="primary-cta-btn">
+        CONTINUE TO CHARACTER SELECT ➜
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: FULL-BODY GENDER SELECT ==================== -->
+  <section id="screen-gender" class="screen">
+    <div class="gender-container">
+      <p class="subtitle-tag">STEP 2: CHOOSE YOUR HERO</p>
+      <h2 class="section-heading">Welcome, <span id="display-name-greeting">Explorer</span>!</h2>
+      <p class="section-sub">Click on the full-body Boy or Girl character to select your avatar</p>
+
+      <div class="character-stage">
+        <!-- FULL-BODY BOY CHARACTER -->
+        <div id="char-boy" class="character-card" data-gender="boy" role="button" tabindex="0" aria-label="Select Boy Character">
+          <div class="selected-ribbon">SELECTED ★</div>
+          <div class="full-body-svg-wrap">
+            <svg viewBox="0 0 180 320" class="full-body-svg" aria-hidden="true">
+              <!-- Ground Shadow -->
+              <ellipse cx="90" cy="304" rx="48" ry="10" fill="rgba(0,0,0,0.22)" />
+              <!-- Legs & Sneakers -->
+              <rect x="64" y="218" width="20" height="62" rx="9" fill="#1e3a8a" />
+              <rect x="96" y="218" width="20" height="62" rx="9" fill="#1e3a8a" />
+              <path d="M56 276 h32 a8 8 0 0 1 8 8 v12 h-44 v-10 a10 10 0 0 1 4 -10 z" fill="#ef4444" />
+              <rect x="52" y="290" width="44" height="7" rx="3" fill="#ffffff" />
+              <path d="M92 276 h32 a10 10 0 0 1 4 10 v10 h-44 v-12 a8 8 0 0 1 8 -8 z" fill="#ef4444" />
+              <rect x="84" y="290" width="44" height="7" rx="3" fill="#ffffff" />
+              <!-- Shorts -->
+              <path d="M56 184 h68 l6 42 h-32 l-8 -22 l-8 22 h-32 z" fill="#2563eb" />
+              <!-- Arms -->
+              <rect x="34" y="118" width="20" height="66" rx="10" fill="#f6c29f" />
+              <rect x="126" y="118" width="20" height="66" rx="10" fill="#f6c29f" />
+              <!-- Torso / Explorer Hoodie -->
+              <rect x="52" y="112" width="76" height="78" rx="18" fill="#0ea5e9" />
+              <polygon points="90,126 95,137 107,138 98,146 101,158 90,151 79,158 82,146 73,138 85,137" fill="#facc15" />
+              <!-- Neck & Head -->
+              <rect x="78" y="94" width="24" height="22" rx="8" fill="#f6c29f" />
+              <circle cx="90" cy="64" r="36" fill="#f6c29f" />
+              <!-- Hair & Explorer Visor -->
+              <path d="M54 58 c0 -26 72 -26 72 0 c-8 -14 -64 -14 -72 0 z" fill="#1e293b" />
+              <path d="M56 46 c6 -18 62 -18 68 0 z" fill="#f59e0b" />
+              <rect x="52" y="42" width="76" height="8" rx="4" fill="#d97706" />
+              <!-- Eyes & Smile -->
+              <circle cx="77" cy="64" r="4.5" fill="#0f172a" />
+              <circle cx="103" cy="64" r="4.5" fill="#0f172a" />
+              <circle cx="78.5" cy="62.5" r="1.5" fill="#ffffff" />
+              <circle cx="104.5" cy="62.5" r="1.5" fill="#ffffff" />
+              <path d="M79 77 q11 10 22 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="char-label">BOY EXPLORER</h3>
+          <span class="char-role">Turbo &amp; Tech Hero</span>
+        </div>
+
+        <!-- FULL-BODY GIRL CHARACTER -->
+        <div id="char-girl" class="character-card" data-gender="girl" role="button" tabindex="0" aria-label="Select Girl Character">
+          <div class="selected-ribbon">SELECTED ★</div>
+          <div class="full-body-svg-wrap">
+            <svg viewBox="0 0 180 320" class="full-body-svg" aria-hidden="true">
+              <!-- Ground Shadow -->
+              <ellipse cx="90" cy="304" rx="48" ry="10" fill="rgba(0,0,0,0.22)" />
+              <!-- Ponytails -->
+              <circle cx="48" cy="62" r="16" fill="#1e293b" />
+              <circle cx="132" cy="62" r="16" fill="#1e293b" />
+              <!-- Legs & Boots -->
+              <rect x="65" y="218" width="18" height="62" rx="9" fill="#f6c29f" />
+              <rect x="97" y="218" width="18" height="62" rx="9" fill="#f6c29f" />
+              <path d="M56 276 h32 a8 8 0 0 1 8 8 v12 h-44 v-10 a10 10 0 0 1 4 -10 z" fill="#8b5cf6" />
+              <rect x="52" y="290" width="44" height="7" rx="3" fill="#ffffff" />
+              <path d="M92 276 h32 a10 10 0 0 1 4 10 v10 h-44 v-12 a8 8 0 0 1 8 -8 z" fill="#8b5cf6" />
+              <rect x="84" y="290" width="44" height="7" rx="3" fill="#ffffff" />
+              <!-- Adventure Skirt -->
+              <path d="M58 182 h64 l12 44 h-88 z" fill="#7c3aed" />
+              <!-- Arms -->
+              <rect x="34" y="118" width="19" height="64" rx="9.5" fill="#f6c29f" />
+              <rect x="127" y="118" width="19" height="64" rx="9.5" fill="#f6c29f" />
+              <!-- Torso / Explorer Jacket -->
+              <rect x="54" y="112" width="72" height="74" rx="18" fill="#ec4899" />
+              <polygon points="90,126 95,137 107,138 98,146 101,158 90,151 79,158 82,146 73,138 85,137" fill="#facc15" />
+              <!-- Neck & Head -->
+              <rect x="78" y="94" width="24" height="22" rx="8" fill="#f6c29f" />
+              <circle cx="90" cy="64" r="36" fill="#f6c29f" />
+              <!-- Hair & Star Headband -->
+              <path d="M54 60 c0 -28 72 -28 72 0 c-10 -15 -62 -15 -72 0 z" fill="#1e293b" />
+              <path d="M58 44 q32 -16 64 0" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round" />
+              <!-- Eyes & Smile -->
+              <circle cx="77" cy="64" r="4.5" fill="#0f172a" />
+              <circle cx="103" cy="64" r="4.5" fill="#0f172a" />
+              <circle cx="78.5" cy="62.5" r="1.5" fill="#ffffff" />
+              <circle cx="104.5" cy="62.5" r="1.5" fill="#ffffff" />
+              <circle cx="69" cy="72" r="4" fill="#fb7185" opacity="0.6" />
+              <circle cx="111" cy="72" r="4" fill="#fb7185" opacity="0.6" />
+              <path d="M79 77 q11 10 22 0" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="char-label">GIRL EXPLORER</h3>
+          <span class="char-role">Bio &amp; Star Strategist</span>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button id="btn-back-name" class="secondary-btn">⬅ Change Name</button>
+        <button id="btn-start-world" class="primary-cta-btn" disabled>SELECT A CHARACTER TO PLAY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: WORLD MAP & MULTI-GENRE ARENA ==================== -->
+  <section id="screen-world" class="screen">
+    <!-- Player HUD -->
+    <div class="player-hud">
+      <div class="hud-profile">
+        <div id="hud-avatar-badge" class="hud-avatar">👦</div>
+        <div>
+          <div id="hud-player-name" class="hud-name">Explorer</div>
+          <div id="hud-player-level" class="hud-level">Level 1 • Junior Ranger</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">⚡ <span id="hud-xp">0</span> XP</div>
+        <div class="stat-pill">🪙 <span id="hud-coins">0</span> Coins</div>
+        <button id="btn-switch-hero" class="mini-btn">Change Hero</button>
+      </div>
+    </div>
+
+    <!-- WORLD MAP VIEW -->
+    <div id="world-map-view" class="world-map-container">
+      <div class="world-header">
+        <h2>CHOOSE YOUR QUEST WORLD</h2>
+        <p id="sheet-status-banner" class="sheet-banner">Loaded built-in Year 4 KSSR questions (Connect Google Sheets anytime)</p>
+      </div>
+
+      <!-- TOPIC CARDS GRID (Arranged automatically via CSS Grid) -->
+      <div id="topics-grid" class="topics-grid"></div>
+    </div>
+
+    <!-- ACTIVE MINI-GAME ARENA VIEW -->
+    <div id="game-arena-view" class="arena-container hidden">
+      <div class="arena-top-bar">
+        <button id="btn-exit-arena" class="secondary-btn">⬅ World Map</button>
+        <div class="arena-title-wrap">
+          <span id="arena-genre-tag" class="genre-badge">GENRE</span>
+          <h3 id="arena-topic-title">Topic Title</h3>
+        </div>
+        <div class="arena-progress">
+          Question <span id="q-current">1</span> / <span id="q-total">5</span>
+        </div>
+      </div>
+
+      <!-- Visual Game Stage (Changes by Genre) -->
+      <div id="visual-stage" class="visual-stage"></div>
+
+      <!-- Question & Answer Controls -->
+      <div class="question-panel">
+        <p id="question-text" class="question-text">Question appears here...</p>
+        <div id="options-grid" class="options-grid"></div>
+        <div id="feedback-box" class="feedback-box hidden">
+          <p id="feedback-msg"></p>
+          <button id="btn-next-question" class="primary-cta-btn">NEXT ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GOOGLE SHEETS SYNC MODAL ==================== -->
+  <div id="sheet-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>📊 Connect Google Sheets Questions</h3>
+      <p class="modal-sub">
+        Publish your Google Sheet as <strong>CSV</strong> (<em>File → Share → Publish to web → CSV</em>) and paste the link below:
+      </p>
+      <input
+        type="url"
+        id="sheet-url-input"
+        class="modal-input"
+        placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+      />
+      <div id="sheet-sync-log" class="sync-log">Ready to sync.</div>
+      <div class="modal-actions">
+        <button id="btn-close-modal" class="secondary-btn">Close</button>
+        <button id="btn-sync-sheet" class="primary-cta-btn">Save &amp; Sync Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript Files (Order Matters!) -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
