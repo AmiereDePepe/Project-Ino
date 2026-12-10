@@ -1,6 +1,15 @@
 // =========================================================
-// GOOGLE SHEETS LIVE CSV LOADER WITH AUTOMATIC FALLBACK
+// BILINGUAL GOOGLE SHEETS LIVE CSV LOADER WITH FALLBACK
 // =========================================================
+
+const STYLE_LABELS = {
+  racing: { en: "TURBO RACING", bm: "PERLUMBAAN TURBO" },
+  td: { en: "TOWER DEFENSE", bm: "PERTAHANAN MENARA" },
+  tycoon: { en: "TYCOON ADVENTURE", bm: "PENGEMBARAAN TAIKUN" },
+  rpg: { en: "RPG BOSS BATTLE", bm: "PERTARUNGAN BOS RPG" },
+  eco: { en: "ECO-STRATEGY", bm: "STRATEGI EKO" },
+  space: { en: "SPACE ARCADE", bm: "ARKED ANGKASA" }
+};
 
 function parseCSVRow(row) {
   const result = [];
@@ -27,10 +36,13 @@ function parseCSVRow(row) {
   return result;
 }
 
-async function loadQuestionsFromGoogleSheets(csvUrl) {
+async function loadQuestionsFromGoogleSheets(csvUrl, lang = "en") {
   const url = (csvUrl || "").trim();
   if (!url) {
-    return { ok: false, message: "Using built-in Year 4 KSSR questions (No Google Sheet URL set)." };
+    return {
+      ok: false,
+      message: UI_TEXT[lang].defaultBanner
+    };
   }
 
   try {
@@ -44,12 +56,17 @@ async function loadQuestionsFromGoogleSheets(csvUrl) {
 
     lines.forEach((line) => {
       if (!line.trim()) return;
-      const [topicId, question, optA, optB, optC, optD, rawAnswer, explanation] = parseCSVRow(line);
+      const [topicId, question, optA, optB, optC, optD, rawAnswer, explanation, rawGameStyle] = parseCSVRow(line);
       if (!topicId || !question || !optA || !optB) return;
+
+      const styleKey = (rawGameStyle || "").trim().toLowerCase();
+      if (TOPICS[topicId] && STYLE_LABELS[styleKey]) {
+        TOPICS[topicId].genreType = styleKey;
+        TOPICS[topicId].genreLabel = STYLE_LABELS[styleKey];
+      }
 
       const options = [optA, optB, optC, optD].filter(Boolean);
 
-      // Support typing either "A"/"B"/"C"/"D" or the exact answer text
       let resolvedAnswer = rawAnswer;
       const letterMap = { A: optA, B: optB, C: optC, D: optD };
       if (rawAnswer && letterMap[rawAnswer.toUpperCase()]) {
@@ -61,7 +78,7 @@ async function loadQuestionsFromGoogleSheets(csvUrl) {
         q: question,
         options,
         answer: resolvedAnswer,
-        explanation: explanation || "Great effort!"
+        explanation: explanation || (lang === "bm" ? "Syabas!" : "Great effort!")
       });
       totalLoaded++;
     });
@@ -69,24 +86,33 @@ async function loadQuestionsFromGoogleSheets(csvUrl) {
     let updatedTopics = 0;
     Object.keys(sheetBank).forEach((topicId) => {
       if (TOPICS[topicId] && sheetBank[topicId].length > 0) {
-        TOPICS[topicId].questions = sheetBank[topicId];
+        TOPICS[topicId].questions[lang] = sheetBank[topicId];
         updatedTopics++;
       }
     });
 
     if (totalLoaded === 0) {
-      return { ok: false, message: "Sheet connected, but 0 valid rows found. Using built-in backup questions." };
+      return {
+        ok: false,
+        message: lang === "bm"
+          ? "Helaian disambung, tetapi tiada baris sah ditemui. Menggunakan soalan sandaran."
+          : "Sheet connected, but 0 valid rows found. Using built-in backup questions."
+      };
     }
 
     return {
       ok: true,
-      message: `Synced ${totalLoaded} live questions across ${updatedTopics} topic(s) from Google Sheets!`
+      message: lang === "bm"
+        ? `Berjaya memuatkan ${totalLoaded} soalan langsung merentas ${updatedTopics} topik dari Google Sheets!`
+        : `Synced ${totalLoaded} live questions across ${updatedTopics} topic(s) from Google Sheets!`
     };
   } catch (err) {
     console.warn("Google Sheets fallback triggered:", err);
     return {
       ok: false,
-      message: "Offline or invalid CSV link — safely using built-in backup questions."
+      message: lang === "bm"
+        ? "Luar talian atau pautan CSV tidak sah — menggunakan soalan sandaran terbina dalam."
+        : "Offline or invalid CSV link — safely using built-in backup questions."
     };
   }
 }
