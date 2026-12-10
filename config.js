@@ -3,9 +3,9 @@
 // =========================================================
 
 // 1. GOOGLE SHEETS CSV LINKS (Optional — paste your published CSV links below):
-const DEFAULT_GOOGLE_SHEET_CSV_URL_EN = "";
-const DEFAULT_GOOGLE_SHEET_CSV_URL_BM = "";
-
+const DEFAULT_GOOGLE_SHEET_CSV_URL_EN = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWsKSI5PWWVC2r0tgxEbEH9R8wJfyhI6ngUq2CNJRI9D3znUBws_neii1zmEyhEJL2FW5xFM2z47mx/pub?gid=0&single=true&output=csv";
+const DEFAULT_GOOGLE_SHEET_CSV_URL_BM = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWsKSI5PWWVC2r0tgxEbEH9R8wJfyhI6ngUq2CNJRI9D3znUBws_neii1zmEyhEJL2FW5xFM2z47mx/pub?gid=2117639810&single=true&output=csv";
+  
 const RANDOM_MALAYSIAN_NAMES = [
   "Aiman Turbo", "Siti Nova", "Hakim Blaze", "Nurul Star",
   "Zarif Storm", "Aisyah Spark", "Danish Nitro", "Mei Ling Comet",
