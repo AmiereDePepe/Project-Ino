@@ -1,10 +1,8 @@
 /* =========================================================
    TAHUN 4 QUEST — MAIN STYLESHEET
-   Edit background colors, gradients, and card grid layout here!
    ========================================================= */
 
 :root {
-  /* CHANGE THE MAIN APP BACKGROUND HERE */
   --bg-gradient: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 65%, #090d16 100%);
   --card-bg: rgba(30, 41, 59, 0.88);
   --card-border: rgba(148, 163, 184, 0.25);
@@ -28,6 +26,7 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background 0.45s ease;
 }
 
 h1, h2, h3, .brand-badge, .primary-cta-btn {
@@ -45,7 +44,7 @@ h1, h2, h3, .brand-badge, .primary-cta-btn {
   justify-content: space-between;
   align-items: center;
   padding: 14px 24px;
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.78);
   border-bottom: 1px solid var(--card-border);
   backdrop-filter: blur(8px);
 }
@@ -421,13 +420,6 @@ h1, h2, h3, .brand-badge, .primary-cta-btn {
   font-weight: 700;
 }
 
-/* =========================================================
-   HOW TO CHANGE THE BOX ARRANGEMENT:
-   Change `grid-template-columns` below!
-   - 3 boxes per row: repeat(3, 1fr)
-   - 2 boxes per row: repeat(2, 1fr)
-   - 1 tall list:     1fr
-   ========================================================= */
 .topics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -515,10 +507,11 @@ h1, h2, h3, .brand-badge, .primary-cta-btn {
 
 /* ==================== ARENA & VISUAL STAGE ==================== */
 .arena-container {
-  background: var(--card-bg);
+  background: rgba(15, 23, 42, 0.86);
   border: 2px solid var(--card-border);
   border-radius: 24px;
   padding: 20px;
+  backdrop-filter: blur(8px);
 }
 
 .arena-top-bar {
@@ -546,7 +539,6 @@ h1, h2, h3, .brand-badge, .primary-cta-btn {
   border-radius: 12px;
 }
 
-/* Visual Stage (Changes background theme per genre!) */
 .visual-stage {
   position: relative;
   height: 175px;
@@ -660,7 +652,7 @@ h1, h2, h3, .brand-badge, .primary-cta-btn {
   margin-top: 16px;
   padding: 14px 18px;
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.95);
   border: 1px solid var(--accent-gold);
   display: flex;
   justify-content: space-between;

@@ -1,6 +1,5 @@
 // =========================================================
 // MULTI-GENRE VISUAL STAGE ENGINES
-// Renders & animates each topic's unique game world
 // =========================================================
 
 const GenreEngine = {

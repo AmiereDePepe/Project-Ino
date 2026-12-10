@@ -1,9 +1,10 @@
 // =========================================================
 // CONFIGURATION & TOPIC DEFINITIONS
-// Add, remove, or reorder topics inside the TOPICS object!
 // =========================================================
 
-// Optional: Paste your published Google Sheet CSV URL here so it loads automatically
+// 1. GOOGLE SHEETS LINK:
+// Paste your published Google Sheet CSV URL inside the quotes below
+// so every student loads your questions automatically!
 const DEFAULT_GOOGLE_SHEET_CSV_URL = "";
 
 const RANDOM_MALAYSIAN_NAMES = [
@@ -12,7 +13,10 @@ const RANDOM_MALAYSIAN_NAMES = [
   "Kavita Orbit", "Rohan Rocket"
 ];
 
-// The order of keys below controls the order of the boxes on the World Map!
+// 2. TOPICS & PER-TOPIC BACKGROUNDS:
+// Each topic has its own `background` (full-page background when playing)
+// and `cardBg` (the box color on the World Map).
+// You can use CSS gradients OR an image like: "url('race.jpg') center/cover no-repeat fixed"
 const TOPICS = {
   math_racing: {
     id: "math_racing",
@@ -22,6 +26,8 @@ const TOPICS = {
     icon: "🏎️",
     genreLabel: "TURBO RACING",
     genreType: "racing",
+    background: "radial-gradient(circle at top, #0284c7 0%, #0f172a 75%)",
+    cardBg: "linear-gradient(145deg, rgba(2, 132, 199, 0.35), rgba(30, 41, 59, 0.92))",
     questions: [
       {
         q: "Round off 43,782 to the nearest thousand.",
@@ -64,6 +70,8 @@ const TOPICS = {
     icon: "🏰",
     genreLabel: "TOWER DEFENSE",
     genreType: "td",
+    background: "radial-gradient(circle at top, #4338ca 0%, #1e1b4b 55%, #090d16 100%)",
+    cardBg: "linear-gradient(145deg, rgba(67, 56, 202, 0.35), rgba(30, 41, 59, 0.92))",
     questions: [
       {
         q: "Convert 2 3/5 into an improper fraction.",
@@ -106,6 +114,8 @@ const TOPICS = {
     icon: "🏮",
     genreLabel: "TYCOON ADVENTURE",
     genreType: "tycoon",
+    background: "radial-gradient(circle at top, #b45309 0%, #451a03 65%, #1c0a00 100%)",
+    cardBg: "linear-gradient(145deg, rgba(180, 83, 9, 0.38), rgba(30, 41, 59, 0.92))",
     questions: [
       {
         q: "A customer buys nasi lemak for RM 6.50 and pays with RM 20. What is the change?",
@@ -148,9 +158,11 @@ const TOPICS = {
     icon: "🧬",
     genreLabel: "RPG BOSS BATTLE",
     genreType: "rpg",
+    background: "radial-gradient(circle at top, #6b21a8 0%, #2e1065 60%, #090d16 100%)",
+    cardBg: "linear-gradient(145deg, rgba(107, 33, 168, 0.38), rgba(30, 41, 59, 0.92))",
     questions: [
       {
-        q: "Which organ pumps blood and works with the lungs during human breathing?",
+        q: "Which organ works with the nose and trachea during human breathing?",
         options: ["Lungs", "Kidneys", "Stomach", "Liver"],
         answer: "Lungs",
         explanation: "The lungs are the main human breathing organs where gas exchange happens."
@@ -190,6 +202,8 @@ const TOPICS = {
     icon: "🌿",
     genreLabel: "ECO-STRATEGY",
     genreType: "eco",
+    background: "radial-gradient(circle at top, #047857 0%, #064e3b 60%, #022c22 100%)",
+    cardBg: "linear-gradient(145deg, rgba(4, 120, 87, 0.38), rgba(30, 41, 59, 0.92))",
     questions: [
       {
         q: "How do fish and tadpoles breathe underwater?",
@@ -232,6 +246,8 @@ const TOPICS = {
     icon: "🛸",
     genreLabel: "SPACE ARCADE",
     genreType: "space",
+    background: "radial-gradient(circle at 25% 20%, #312e81 0%, #090d16 75%)",
+    cardBg: "linear-gradient(145deg, rgba(49, 46, 129, 0.45), rgba(15, 23, 42, 0.95))",
     questions: [
       {
         q: "How does light travel?",

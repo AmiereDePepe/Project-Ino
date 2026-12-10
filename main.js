@@ -1,5 +1,5 @@
 // =========================================================
-// MAIN APP CONTROLLER (STATE, NAVIGATION & QUIZ FLOW)
+// MAIN APP CONTROLLER (STATE, NAVIGATION & PER-TOPIC BACKGROUNDS)
 // =========================================================
 
 const AppState = {
@@ -12,7 +12,6 @@ const AppState = {
   score: 0
 };
 
-// DOM References
 const screens = {
   name: document.getElementById("screen-name"),
   gender: document.getElementById("screen-gender"),
@@ -34,7 +33,7 @@ function updateHUD() {
   document.getElementById("hud-player-level").textContent = `Level ${level} • Year 4 Explorer`;
 }
 
-// Render Topic Boxes on the World Map
+// Render Topic Boxes on the World Map (with optional per-topic cardBg)
 function renderTopicsGrid() {
   const grid = document.getElementById("topics-grid");
   grid.innerHTML = "";
@@ -42,6 +41,10 @@ function renderTopicsGrid() {
   Object.values(TOPICS).forEach((topic) => {
     const card = document.createElement("div");
     card.className = "topic-card";
+    if (topic.cardBg) {
+      card.style.background = topic.cardBg;
+    }
+
     const subjectClass = topic.subject.toLowerCase() === "math" ? "subject-math" : "subject-science";
 
     card.innerHTML = `
@@ -67,13 +70,17 @@ function renderTopicsGrid() {
   });
 }
 
-// Start Selected Topic Mini-Game
+// Start Selected Topic Mini-Game & apply its custom full-page background
 function startTopicArena(topicId) {
   AppState.activeTopicId = topicId;
   AppState.currentIndex = 0;
   AppState.score = 0;
 
   const topic = TOPICS[topicId];
+  if (topic.background) {
+    document.body.style.background = topic.background;
+  }
+
   document.getElementById("world-map-view").classList.add("hidden");
   document.getElementById("game-arena-view").classList.remove("hidden");
 
@@ -82,6 +89,12 @@ function startTopicArena(topicId) {
   document.getElementById("q-total").textContent = topic.questions.length;
 
   renderCurrentQuestion();
+}
+
+function exitArenaToWorldMap() {
+  document.body.style.background = ""; // Reset back to default World Map background
+  document.getElementById("game-arena-view").classList.add("hidden");
+  document.getElementById("world-map-view").classList.remove("hidden");
 }
 
 function renderCurrentQuestion() {
@@ -153,7 +166,6 @@ function handleAnswer(clickedBtn, chosenText, qObj) {
 
 // ==================== EVENT LISTENERS ====================
 document.addEventListener("DOMContentLoaded", async () => {
-  // 1. Name Entry Screen
   const nameInput = document.getElementById("player-name-input");
   document.getElementById("btn-random-name").addEventListener("click", () => {
     SoundFX.click();
@@ -169,7 +181,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     showScreen("gender");
   });
 
-  // 2. Gender Character Selection Screen
   const charCards = document.querySelectorAll(".character-card");
   const startWorldBtn = document.getElementById("btn-start-world");
 
@@ -196,16 +207,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     showScreen("world");
   });
 
-  // 3. World Map & Arena Controls
   document.getElementById("btn-switch-hero").addEventListener("click", () => {
     SoundFX.click();
+    exitArenaToWorldMap();
     showScreen("gender");
   });
 
   document.getElementById("btn-exit-arena").addEventListener("click", () => {
     SoundFX.click();
-    document.getElementById("game-arena-view").classList.add("hidden");
-    document.getElementById("world-map-view").classList.remove("hidden");
+    exitArenaToWorldMap();
   });
 
   document.getElementById("btn-next-question").addEventListener("click", () => {
@@ -216,19 +226,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       renderCurrentQuestion();
     } else {
       alert(`🎉 Quest Complete, ${AppState.playerName}! You scored ${AppState.score}/${topic.questions.length}!`);
-      document.getElementById("game-arena-view").classList.add("hidden");
-      document.getElementById("world-map-view").classList.remove("hidden");
+      exitArenaToWorldMap();
     }
   });
 
-  // 4. Sound Toggle
   const soundBtn = document.getElementById("btn-sound");
   soundBtn.addEventListener("click", () => {
     SoundFX.enabled = !SoundFX.enabled;
     soundBtn.textContent = SoundFX.enabled ? "🔊 Sound ON" : "🔇 Sound OFF";
   });
 
-  // 5. Google Sheets Modal & Auto-Sync
+  // Google Sheets Modal & Auto-Sync
   const modal = document.getElementById("sheet-modal");
   const urlInput = document.getElementById("sheet-url-input");
   const syncLog = document.getElementById("sheet-sync-log");
